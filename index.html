@@ -2,54 +2,39 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#16171b">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#e6e6e4">
 <title>クーポン操作プレビュー</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><div><strong>クーポン管理</strong></div></div>
-  <div class="top-actions"><span class="preview-label"><span></span> 操作プレビュー</span><button class="quiet reset" id="reset">リセット</button></div>
-</header>
-<main class="workspace">
-  <div class="intro"><div><h1>クーポン発行・利用</h1><p>スタッフ側で発行したクーポンを、お客様側で使用できます。</p></div><div class="sync"><i></i> 状態同期中 <span>デモ</span></div></div>
-  <nav class="mobile-tabs" aria-label="画面切替"><button class="active" data-mobile="staff">スタッフ画面</button><button data-mobile="customer">お客様画面</button></nav>
-  <div class="devices">
-    <section class="device staff active-device" aria-label="スタッフ側プレビュー">
-      <div class="device-label"><span>スタッフ側</span><span>管理画面</span></div>
-      <div class="phone">
-        <div class="phone-screen">
-          <header class="appbar"><div><span class="app-kicker">店舗スタッフ</span><h2>クーポン管理</h2></div></header>
-          <div class="staff-content">
-            <div class="metrics"><div><span>発行済み</span><strong id="total">0</strong></div><div><span>未使用</span><strong id="available">0</strong></div><div><span>使用済み</span><strong id="used">0</strong></div></div>
-            <form class="issue-form" id="issue-form">
-              <h3>クーポン発行</h3>
-              <div class="field-row"><label>割引金額（円）<input id="discount" type="number" min="1" max="999999" value="300" required></label><label>最低購入金額（円）<input id="minimum" type="number" min="1" max="999999" value="1000" required></label></div>
-              <div class="field-row"><label>有効期限<input id="expiry" type="date" required></label><label>発行枚数<input id="quantity" type="number" min="1" max="50" value="1" required></label></div>
-              <p id="form-error" class="error" role="alert"></p>
-              <button class="primary" type="submit"><span>＋</span> クーポンを発行</button>
-            </form>
-            <div class="history-head"><h3>発行履歴</h3><select id="filter" aria-label="履歴の絞り込み"><option value="all">すべて</option><option value="available">未使用</option><option value="used">使用済み</option><option value="expired">期限切れ</option></select></div>
-            <div id="history" class="history" aria-live="polite"></div>
-          </div>
-        </div>
+<main class="stage" data-show="staff">
+  <section class="device staff" aria-label="スタッフのスマートフォン">
+    <button class="who" type="button" data-show="staff">スタッフ</button>
+    <div class="fit"><div class="phone"><div class="screen">
+      <div class="statusbar" aria-hidden="true"><time></time><span class="island"></span><span class="signals"></span></div>
+      <div class="panes" data-tab="admin">
+        <div class="pane admin" id="admin"></div>
+        <div class="pane" id="staff-dm"></div>
       </div>
-    </section>
-    <section class="device customer" aria-label="お客様側プレビュー">
-      <div class="device-label"><span>お客様側</span><span>DMリンク先</span></div>
-      <div class="phone">
-        <div class="phone-screen customer-screen">
-          <header class="customer-appbar"><strong>クーポン</strong></header>
-          <div id="customer-view" class="customer-content" aria-live="polite"></div>
-          <footer class="customer-footer">店舗でクーポン画面をご提示ください。</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <div class="note"><strong>確認用のデモです。</strong> 発行・使用状態はこのブラウザ内に保存されます。実際のクーポン発行、DM送信、店舗での利用はできません。</div>
+      <nav class="tabbar" aria-label="スタッフ側の切り替え">
+        <button type="button" data-tab="admin" data-icon="ticket" aria-current="page">管理画面</button>
+        <button type="button" data-tab="dm" data-icon="plane">Instagram</button>
+      </nav>
+    </div></div></div>
+  </section>
+
+  <section class="device customer" aria-label="お客様のスマートフォン">
+    <button class="who" type="button" data-show="customer">お客様</button>
+    <div class="fit"><div class="phone"><div class="screen">
+      <div class="statusbar" aria-hidden="true"><time></time><span class="island"></span><span class="signals"></span></div>
+      <div class="pane" id="customer-dm"></div>
+      <div class="web" id="web"></div>
+    </div></div></div>
+  </section>
 </main>
-<div class="toast" id="toast" role="status" hidden></div>
-<script type="module" src="./app.js"></script>
+<button class="reset" id="reset" type="button">最初からやり直す</button>
+<script type="module" src="./js/app.js"></script>
 </body>
 </html>
